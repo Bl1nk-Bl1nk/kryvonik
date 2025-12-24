@@ -4,33 +4,80 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kryvonik (Кривоник)</title>
+
   <style>
-    body { font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#0f0f14; color:#eaeaf0; margin:0; }
-    header { padding:24px; background:linear-gradient(135deg,#1a1a2e,#16213e); }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:#0f0f14;
+      color:#eaeaf0;
+      margin:0;
+    }
+    header {
+      padding:24px;
+      background:linear-gradient(135deg,#1a1a2e,#16213e);
+    }
     h1 { margin:0; font-size:2.2rem; }
-    nav { display:flex; gap:16px; margin-top:12px; flex-wrap:wrap; }
-    nav button { background:#22223b; color:#fff; border:none; padding:10px 14px; border-radius:10px; cursor:pointer; }
+    nav {
+      display:flex;
+      gap:16px;
+      margin-top:12px;
+      flex-wrap:wrap;
+    }
+    nav button {
+      background:#22223b;
+      color:#fff;
+      border:none;
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+    }
     nav button.active { background:#4a4e91; }
     main { padding:24px; }
     section { display:none; }
     section.active { display:block; }
-    .card { background:#181824; border-radius:16px; padding:20px; margin-bottom:16px; box-shadow:0 10px 25px rgba(0,0,0,.25); }
-    textarea, input { width:100%; background:#0f0f18; color:#fff; border:1px solid #2a2a40; border-radius:10px; padding:12px; font-size:1rem; }
-    table { width:100%; border-collapse:collapse; }
-    th, td { border-bottom:1px solid #2a2a40; padding:8px; text-align:left; }
+    .card {
+      background:#181824;
+      border-radius:16px;
+      padding:20px;
+      margin-bottom:16px;
+      box-shadow:0 10px 25px rgba(0,0,0,.25);
+    }
+    textarea {
+      width:100%;
+      background:#0f0f18;
+      color:#fff;
+      border:1px solid #2a2a40;
+      border-radius:10px;
+      padding:12px;
+      font-size:1rem;
+    }
+    table {
+      width:100%;
+      border-collapse:collapse;
+    }
+    th, td {
+      border-bottom:1px solid #2a2a40;
+      padding:8px;
+      text-align:left;
+    }
     th { color:#b8b8ff; }
     .symbol { font-size:1.4rem; }
-    footer { padding:16px; text-align:center; color:#aaa; }
+    footer {
+      padding:16px;
+      text-align:center;
+      color:#aaa;
+    }
   </style>
 </head>
+
 <body>
 <header>
   <h1>Kryvonik (Кривоник)</h1>
   <p>A constructed language — learn, read, and translate.</p>
   <nav>
-    <button class="active" onclick="show('learn')">Learn</button>
-    <button onclick="show('translate')">Translate</button>
-    <button onclick="show('dictionary')">Dictionary</button>
+    <button class="active" data-page="learn">Learn</button>
+    <button data-page="translate">Translate</button>
+    <button data-page="dictionary">Dictionary</button>
   </nav>
 </header>
 
@@ -62,18 +109,13 @@
         <tr><td class="symbol">𖣘</td><td>sh</td></tr>
       </table>
     </div>
-    <div class="card">
-      <h2>Example Sentence</h2>
-      <p class="symbol">⟆꙰ 𐄳❂𖣔 ꙰❂</p>
-      <p><strong>I love you.</strong></p>
-    </div>
   </section>
 
   <section id="translate">
     <div class="card">
-      <h2>Translator (Basic)</h2>
-      <textarea id="input" rows="4" placeholder="Enter Kryvonik symbols here..."></textarea>
-      <button onclick="translate()" style="margin-top:12px">Translate</button>
+      <h2>Translator</h2>
+      <textarea id="input" rows="4" placeholder="⟆꙰ 𐄳❂𖣔 ꙰❂"></textarea>
+      <button id="translateBtn" style="margin-top:12px">Translate</button>
       <h3>Result</h3>
       <p id="output"></p>
     </div>
@@ -89,7 +131,7 @@
         <tr><td class="symbol">𐄳᯾⟡</td><td>friend</td></tr>
         <tr><td class="symbol">𐄳❂𖣔</td><td>love</td></tr>
         <tr><td class="symbol">𖡼᯽𖣔</td><td>like</td></tr>
-        <tr><td class="symbol">⋆⟆𐠵꙰</td><td>talk / say</td></tr>
+        <tr><td class="symbol">⋆⟆𐠵꙰</td><td>talk</td></tr>
         <tr><td class="symbol">⟆⟡᯽</td><td>good</td></tr>
         <tr><td class="symbol">𐠵ᚕ𖤘</td><td>bad</td></tr>
       </table>
@@ -97,42 +139,47 @@
   </section>
 </main>
 
-<footer>
-  Kryvonik Language Project
-</footer>
+<footer>Kryvonik Language Project</footer>
 
 <script>
-  const dict = {
+  const dictionary = {
     "⟆꙰": "I",
     "꙰❂": "you",
-    "𐄳❂𖣔": "love",
     "𐄳᯾⟡": "friend",
+    "𐄳❂𖣔": "love",
     "𖡼᯽𖣔": "like",
     "⋆⟆𐠵꙰": "talk",
+    "𖣔᯽𖤘": "come",
+    "⟡᯽𐠵": "see",
+    "𐙚⟆𐠵": "want",
     "⟆⟡᯽": "good",
-    "𐠵ᚕ𖤘": "bad"
+    "𐠵ᚕ𖤘": "bad",
+    "᯾⟡꙰": "now",
+    "ᚕ𖡼": "home"
   };
 
-  function show(id){
-    document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
-    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-    event.target.classList.add('active');
-  }
+  // navigation
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+      document.getElementById(btn.dataset.page).classList.add("active");
+      btn.classList.add("active");
+    });
+  });
 
- function translate(){
-  const input = document.getElementById('input').value.trim();
-  if(!input){
-    document.getElementById('output').innerText = "";
-    return;
-  }
+  // translator
+  document.getElementById("translateBtn").addEventListener("click", () => {
+    const input = document.getElementById("input").value.trim();
+    if (!input) {
+      document.getElementById("output").innerText = "";
+      return;
+    }
 
-  const words = input.split(/\s+/);
-  const translated = words.map(w => dict[w] || `[${w}]`);
-  document.getElementById('output').innerText = translated.join(' ');
-}
-
-  }
+    const words = input.split(/\s+/);
+    const result = words.map(w => dictionary[w] || `[${w}]`).join(" ");
+    document.getElementById("output").innerText = result;
+  });
 </script>
 </body>
 </html>
