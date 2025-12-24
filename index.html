@@ -120,13 +120,18 @@
     event.target.classList.add('active');
   }
 
-  function translate(){
-    const text = document.getElementById('input').value.trim();
-    let result = text;
-    for (const k in dict) {
-      result = result.split(k).join(dict[k]);
-    }
-    document.getElementById('output').innerText = result || "(no translation found)";
+ function translate(){
+  const input = document.getElementById('input').value.trim();
+  if(!input){
+    document.getElementById('output').innerText = "";
+    return;
+  }
+
+  const words = input.split(/\s+/);
+  const translated = words.map(w => dict[w] || `[${w}]`);
+  document.getElementById('output').innerText = translated.join(' ');
+}
+
   }
 </script>
 </body>
